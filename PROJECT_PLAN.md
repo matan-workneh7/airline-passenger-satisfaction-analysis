@@ -208,33 +208,33 @@ GitHub Issues are the main task-tracking system.
 
 ### Issue map
 
-Issue numbers are added after the issues are created. Each issue contains its own detailed tasks, deliverable, acceptance criteria, dependencies, and target date.
+Each issue number below links to the created GitHub issue. Every issue contains its own detailed tasks, deliverable, acceptance criteria, dependencies, and target date.
 
-| ID | Issue title | Target date |
-|---|---|---|
-| DP1 | Inspect dataset, verify the `Satisfaction` target, and document the data dictionary | Dec 15 |
-| DP2 | Investigate data quality: missing values, duplicates, invalid ranges, class balance | Dec 15 |
-| DP3 | Clean data and handle missing values | Dec 16 |
-| DP4 | Decide categorical encoding and feature preparation strategy | Dec 16 |
-| DP5 | Build reproducible preprocessing pipeline in `src/preprocessing/` | Dec 17 |
-| DP6 | Create train/test split and validate prepared dataset handoff | Dec 18 |
-| EDA1 | Define EDA questions and analysis plan | Dec 15 |
-| EDA2 | Initial passenger exploration using raw data | Dec 15 |
-| EDA3 | Satisfaction distribution and demographic analysis | Dec 16–17 |
-| EDA4 | Airline service rating analysis | Dec 17 |
-| EDA5 | Flight delay and travel-characteristics analysis | Dec 17 |
-| EDA6 | Finalize EDA notebook, export figures, summarize findings | Dec 18 |
-| CL1 | Define classification experiment, label mapping, metrics, and validation approach | Dec 15 |
-| CL2 | Set up classification notebook and research the three algorithms | Dec 15 |
-| CL3 | Implement and evaluate Logistic Regression | Dec 18 |
-| CL4 | Implement and evaluate Random Forest | Dec 18 |
-| CL5 | Set up and implement Gradient Boosting | Dec 16 setup; Dec 18 evaluation |
-| CL6 | Unified comparison and evaluation of all three models | Dec 18–19 |
-| CL7 | Feature importance and model interpretation | Dec 19 |
-| CL8 | Cross-pair review of classification notebooks and results | Dec 19 |
-| DOC1 | Integrate data preparation, EDA, and classification into the final report | After Dec 19 review |
-| DOC2 | Prepare demo/presentation for the Dec 19 internal review | Dec 19 |
-| DOC3 | Conduct team review and document remaining work | Dec 19 |
+| ID | GitHub issue | Issue title | Target date |
+|---|---|---|---|
+| DP1 | [#1](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/1) | Inspect dataset, verify the `Satisfaction` target, and document the data dictionary | Dec 15 |
+| DP2 | [#2](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/2) | Investigate data quality: missing values, duplicates, invalid ranges, class balance | Dec 15 |
+| DP3 | [#3](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/3) | Clean data and handle missing values | Dec 16 |
+| DP4 | [#4](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/4) | Decide categorical encoding and feature preparation strategy | Dec 16 |
+| DP5 | [#5](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/5) | Build reproducible preprocessing pipeline in `src/preprocessing/` | Dec 17 |
+| DP6 | [#6](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/6) | Create train/test split and validate prepared dataset handoff | Dec 18 |
+| EDA1 | [#7](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/7) | Define EDA questions and analysis plan | Dec 15 |
+| EDA2 | [#8](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/8) | Initial passenger exploration using raw data | Dec 15 |
+| EDA3 | [#9](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/9) | Satisfaction distribution and demographic analysis | Dec 16–17 |
+| EDA4 | [#10](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/10) | Airline service rating analysis | Dec 17 |
+| EDA5 | [#11](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/11) | Flight delay and travel-characteristics analysis | Dec 17 |
+| EDA6 | [#12](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/12) | Finalize EDA notebook, export figures, summarize findings | Dec 18 |
+| CL1 | [#13](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/13) | Define classification experiment, label mapping, metrics, and validation approach | Dec 15 |
+| CL2 | [#14](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/14) | Set up classification notebook and research the three algorithms | Dec 15 |
+| CL3 | [#15](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/15) | Implement and evaluate Logistic Regression | Dec 18 |
+| CL4 | [#16](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/16) | Implement and evaluate Random Forest | Dec 18 |
+| CL5 | [#17](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/17) | Set up and implement Gradient Boosting | Dec 16 setup; Dec 18 evaluation |
+| CL6 | [#18](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/18) | Unified comparison and evaluation of all three models | Dec 18–19 |
+| CL7 | [#19](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/19) | Feature importance and model interpretation | Dec 19 |
+| CL8 | [#20](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/20) | Cross-pair review of classification notebooks and results | Dec 19 |
+| DOC1 | [#21](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/21) | Integrate data preparation, EDA, and classification into the final report | After Dec 19 review |
+| DOC2 | [#22](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/22) | Prepare demo/presentation for the Dec 19 internal review | Dec 19 |
+| DOC3 | [#23](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/23) | Conduct team review and document remaining work | Dec 19 |
 
 ## 11. Definition of Done
 
