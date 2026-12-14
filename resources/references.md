@@ -1,0 +1,40 @@
+# References and Resources
+
+## Dataset
+
+- **Airline Passenger Satisfaction dataset** — Kaggle  
+  https://www.kaggle.com/datasets/mysarahmadbhat/airline-passenger-satisfaction
+- The dataset archive used by the team may also include a `data_dictionary.csv`. Keep the data dictionary locally; do not commit the dataset files.
+- The actual target column in the CSV is `Satisfaction`, with values `Satisfied` and `Neutral or Dissatisfied`.
+
+## Python and data analysis
+
+- pandas documentation — https://pandas.pydata.org/docs/
+- NumPy documentation — https://numpy.org/doc/
+- Matplotlib documentation — https://matplotlib.org/stable/
+- Seaborn documentation — https://seaborn.pydata.org/
+
+## Machine learning
+
+- scikit-learn user guide — https://scikit-learn.org/stable/user_guide.html
+- scikit-learn `Pipeline` — https://scikit-learn.org/stable/modules/compose.html#pipeline
+- scikit-learn `ColumnTransformer` — https://scikit-learn.org/stable/modules/compose.html#columntransformer-for-heterogeneous-data
+- scikit-learn `train_test_split` — https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html
+- scikit-learn Logistic Regression — https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+- scikit-learn Random Forest — https://scikit-learn.org/stable/modules/ensemble.html#forest
+- scikit-learn Gradient Boosting — https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting
+- scikit-learn model evaluation — https://scikit-learn.org/stable/modules/model_evaluation.html
+
+## Git and GitHub
+
+- GitHub Docs — https://docs.github.com/
+- Git documentation — https://git-scm.com/doc
+- GitHub Skills — https://skills.github.com/
+- About pull requests — https://docs.github.com/en/pull-requests
+
+## Team documents
+
+- [README.md](../README.md)
+- [PROJECT_PLAN.md](../PROJECT_PLAN.md)
+- [TEAM_RESPONSIBILITIES.md](../TEAM_RESPONSIBILITIES.md)
+- [CONTRIBUTING.md](../CONTRIBUTING.md)

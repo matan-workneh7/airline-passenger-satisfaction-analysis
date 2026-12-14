@@ -30,42 +30,68 @@ The dataset contains approximately 129,880 passenger survey records and 24 colum
 - Airline service ratings.
 - Overall passenger satisfaction.
 
-**Target variable:** `satisfaction`
+**Target column:** `Satisfaction`
 
-- Satisfied
-- Neutral or Dissatisfied
+The actual CSV uses the column name `Satisfaction` (capital S) with these values:
+
+- `Satisfied`
+- `Neutral or Dissatisfied`
+
+The data preparation notebook verifies the column name and values before any modeling. The proposed encoding is `Satisfied = 1` and `Neutral or Dissatisfied = 0`.
+
+### Dataset files are not stored in Git
+
+Raw and processed data are intentionally excluded from this public repository.
+
+- Download the dataset from the Kaggle link above.
+- Place the CSV at `data/raw/airline_passenger_satisfaction.csv` on your own machine.
+- Keep the data dictionary locally as `data/raw/data_dictionary.csv` if you download it.
+- Do not commit raw data, processed data, archives, or extracted CSV files.
+
+The repository keeps the `data/raw/` and `data/processed/` folders with `.gitkeep` files so the structure is clear, but their contents are ignored by Git.
 
 ## Team Members and Responsibilities
 
-| Pair | Members | Lead | Responsibility |
-|---|---|---|---|
-| Pair 1 | Gelila Fassil, Amen Segni | Gelila | Data inspection, cleaning, and preprocessing |
-| Pair 2 | Suraphel Nega, Mikiyas Zewdu | Suraphel (Sura) | Exploratory Data Analysis and visualizations |
-| Pair 3 | Matan Workneh, Mahlet Adisu | Matan | Classification implementation and evaluation |
+| Pair | Members | Lead | Responsibility | Classification model |
+|---|---|---|---|---|
+| Pair 1 | Gelila Fassil, Amen Segni | Gelila Fassil | Data inspection, cleaning, preprocessing, and pipeline | Logistic Regression |
+| Pair 2 | Suraphel Nega, Mikiyas Zewdu | Suraphel (Sura) Nega | Exploratory Data Analysis and visualizations | Random Forest |
+| Pair 3 | Matan Workneh, Mahlet Adisu | Matan Workneh | Classification coordination, comparison, and Gradient Boosting | Gradient Boosting |
+
+See [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) for the full accountability structure.
 
 ### Shared Responsibility
 
-Classification is a shared responsibility across all six members. Everyone is expected to participate in understanding, implementing, evaluating, and interpreting the classification models.
+Classification is a shared responsibility across all six members. Every pair implements one model:
 
-All members will also contribute to interpreting findings, developing recommendations, and preparing the final presentation.
+- **Pair 1:** Logistic Regression
+- **Pair 2:** Random Forest
+- **Pair 3:** Gradient Boosting
+
+Pair 3 coordinates the overall comparison, but all six members participate in understanding, reviewing, evaluating, and interpreting the models. All three models must use the same prepared dataset, the same preprocessing pipeline, and the same train/test split.
 
 ## Planned Analysis
 
 ### 1. Data Preparation
-- Dataset inspection.
+
+- Dataset inspection and target verification.
 - Missing-value and duplicate checks.
 - Data cleaning and preprocessing.
 - Feature selection and encoding.
-- Train-test splitting.
+- Train/test splitting **before** fitting any preprocessing step.
+- Reproducible preprocessing pipeline.
 
 ### 2. Exploratory Data Analysis
+
 - Passenger demographic analysis.
 - Satisfaction distribution.
 - Service rating analysis.
 - Flight delay analysis.
+- Passenger group comparisons.
 - Visualizations and interpretation.
 
 ### 3. Supervised Classification
+
 We plan to investigate three classification algorithms:
 
 - Logistic Regression
@@ -75,17 +101,125 @@ We plan to investigate three classification algorithms:
 Models will be evaluated using appropriate classification metrics, including accuracy, precision, recall, F1-score, and confusion matrices.
 
 ### 4. Insights and Recommendations
+
 Interpret the results and identify practical opportunities for airlines to improve passenger satisfaction.
 
 ## Repository Structure
 
-The repository will be organized into the following sections:
+```text
+airline-passenger-satisfaction-analysis/
+├── README.md
+├── TEAM_RESPONSIBILITIES.md
+├── PROJECT_PLAN.md
+├── CONTRIBUTING.md
+├── requirements.txt
+├── .gitignore
+├── .github/
+│   └── pull_request_template.md
+├── data/
+│   ├── raw/                  # local dataset files only; ignored by Git
+│   └── processed/            # generated outputs only; ignored by Git
+├── notebooks/
+│   ├── 01_data_preparation.ipynb
+│   ├── 02_exploratory_data_analysis.ipynb
+│   └── 03_classification.ipynb
+├── src/
+│   └── preprocessing/        # reusable preprocessing code
+├── reports/
+│   ├── figures/              # exported visualizations
+│   └── final_report/         # final written report
+└── resources/
+    └── references.md
+```
 
-- `data/` — Dataset files.
-- `notebooks/` — Data preparation, EDA, and classification notebooks.
-- `src/` — Reusable Python code.
-- `reports/` — Project findings, figures, and final report.
-- `resources/` — References, learning materials, and project guides.
+## Quick Start
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis.git
+cd airline-passenger-satisfaction-analysis
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows, activate with:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install the requirements
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Add the dataset locally
+
+Download the dataset from Kaggle and place the CSV here:
+
+```text
+data/raw/airline_passenger_satisfaction.csv
+```
+
+Do not commit the file. It is already excluded by `.gitignore`.
+
+### 5. Start Jupyter
+
+```bash
+jupyter lab
+```
+
+Open the notebook for your pair:
+
+- Pair 1: `notebooks/01_data_preparation.ipynb`
+- Pair 2: `notebooks/02_exploratory_data_analysis.ipynb`
+- Pair 3: `notebooks/03_classification.ipynb`
+
+## Project Documentation
+
+- [PROJECT_PLAN.md](PROJECT_PLAN.md) — workflow, dependencies, schedule, and risks.
+- [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) — pair roles, leads, and shared classification duties.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Git, branch, commit, pull request, notebook, and review instructions.
+- [resources/references.md](resources/references.md) — dataset source and learning references.
+
+## Internal Schedule
+
+These are internal team milestones, **not** a final project submission deadline.
+
+| Date | Focus |
+|---|---|
+| December 14 | Team onboarding, repository familiarization, and environment readiness. No technical deliverables. |
+| December 15 | Dataset inspection; EDA questions; classification approach and metrics; initial exploration; classification notebook setup and algorithm research. |
+| December 16 | Data cleaning and preprocessing; EDA visualizations; Gradient Boosting setup. |
+| December 17 | Preprocessing pipeline and train/test split; EDA using prepared data; classification integration. |
+| December 18 | Validate prepared dataset; complete EDA notebook; initial implementations and evaluations of classification models. |
+| December 19 | Team review, demonstrations, findings discussion, and remaining work. |
+
+## Collaboration
+
+- Do not commit directly to `main`.
+- Create a branch for each task, for example:
+  - `feature/data-preparation`
+  - `feature/eda-analysis`
+  - `feature/classification`
+- Open a pull request and ask your pair lead to review it.
+- Link the relevant issue in the pull request and use `Closes #<issue-number>` when the work is complete.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for step-by-step instructions.
+
+All members are expected to:
+
+- Communicate progress regularly.
+- Meet assigned internal deadlines.
+- Document their work clearly.
+- Commit and push contributions to GitHub.
+- Review and understand the overall project.
 
 ## Tools and Technologies
 
@@ -96,19 +230,8 @@ The repository will be organized into the following sections:
 - Scikit-learn
 - Git and GitHub
 
-## Collaboration
-
-Each pair is responsible for its assigned deliverables. Pair leads coordinate work, monitor progress, review deliverables, and report progress to the team.
-
-All members are expected to:
-- Communicate progress regularly.
-- Meet assigned deadlines.
-- Document their work.
-- Commit and push their contributions to GitHub.
-- Review and understand the overall project.
-
 ## Project Status
 
-**Status:** Planning and setup
+**Status:** Setup and onboarding.
 
-More project documentation, notebooks, datasets, and findings will be added as the project progresses.
+Repository documentation and the task board are being prepared. The actual analysis and model implementation will be completed by the assigned pairs.

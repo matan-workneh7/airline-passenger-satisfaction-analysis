@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Project data — never commit datasets, archives, or generated data artifacts
+# ---------------------------------------------------------------------------
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Local dataset archives and generated model artifacts
+/data/**/*.zip
+/data/**/*.pkl
+/data/**/*.joblib
+
+# Operating-system files
+.DS_Store
+Thumbs.db

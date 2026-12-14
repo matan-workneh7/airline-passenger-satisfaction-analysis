@@ -27,8 +27,9 @@ Responsibilities:
 - Identify relevant features and remove irrelevant columns.
 - Prepare a reproducible preprocessing pipeline.
 - Prepare the dataset for exploratory analysis and classification.
+- Implement and evaluate the **Logistic Regression** classifier using the agreed preprocessing pipeline and train/test split.
 
-**Expected Deliverable:** A documented data preparation notebook and reproducible preprocessing pipeline.
+**Expected Deliverable:** A documented data preparation notebook, a reproducible preprocessing pipeline, and the initial Logistic Regression implementation and evaluation.
 
 ### Pair 2 — Exploratory Data Analysis (EDA)
 
@@ -44,8 +45,9 @@ Responsibilities:
 - Create meaningful visualizations.
 - Identify patterns and potential factors associated with passenger satisfaction.
 - Interpret findings and communicate useful insights.
+- Implement and evaluate the **Random Forest** classifier using the agreed preprocessing pipeline and train/test split.
 
-**Expected Deliverable:** An EDA notebook containing visualizations, observations, and meaningful insights.
+**Expected Deliverable:** An EDA notebook containing visualizations, observations, and meaningful insights, plus the initial Random Forest implementation and evaluation.
 
 ### Pair 3 — Classification
 
@@ -55,19 +57,30 @@ Responsibilities:
 Responsibilities:
 
 - Define the classification problem and target variable.
-- Coordinate the implementation of classification algorithms.
-- Work with Logistic Regression, Random Forest, and Gradient Boosting.
+- Coordinate the implementation of classification algorithms across all three pairs.
+- Define the shared classification experiment, evaluation metrics, and comparison approach.
+- Implement and evaluate the **Gradient Boosting** classifier using the agreed preprocessing pipeline and train/test split.
 - Train and test the models.
 - Evaluate model performance using appropriate metrics.
-- Compare classification results.
+- Coordinate the comparison of all three models.
 - Investigate influential features.
 - Interpret model results and their implications for airlines.
 
-**Expected Deliverable:** A classification notebook containing model implementations, evaluation results, comparisons, and interpretations.
+**Expected Deliverable:** A classification notebook containing all three model integrations, evaluation results, comparisons, and interpretations, with Gradient Boosting implemented by Pair 3.
 
 ## 3. Shared Classification Responsibility
 
 Classification is a shared responsibility across all six members.
+
+Each pair implements one classification model:
+
+| Pair | Model |
+|---|---|
+| Pair 1 — Data Preparation | Logistic Regression |
+| Pair 2 — Exploratory Data Analysis | Random Forest |
+| Pair 3 — Classification | Gradient Boosting |
+
+All three models must use the same prepared dataset, the same preprocessing pipeline, and the same train/test split. No model may fit preprocessing operations on the full dataset or on the test set.
 
 Every member is expected to participate in:
 
@@ -78,8 +91,9 @@ Every member is expected to participate in:
 5. Interpreting classification results.
 6. Discussing influential features and their implications.
 7. Developing recommendations based on the findings.
+8. Reviewing another pair's model and notebook before the team review.
 
-Pair 3 coordinates the implementation, but classification knowledge and participation are expected from everyone.
+Pair 3 coordinates the overall comparison, but classification knowledge and participation are expected from everyone.
 
 ## 4. Responsibilities of Pair Leads
 
