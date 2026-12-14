@@ -236,6 +236,25 @@ Each issue number below links to the created GitHub issue. Every issue contains 
 | DOC2 | [#22](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/22) | Prepare demo/presentation for the Dec 19 internal review | Dec 19 |
 | DOC3 | [#23](https://github.com/matan-workneh7/airline-passenger-satisfaction-analysis/issues/23) | Conduct team review and document remaining work | Dec 19 |
 
+### GitHub Projects board (planned)
+
+A **private** GitHub Projects board will be connected to this repository after the task setup is complete and the required project authentication is available. It will track the 23 issues through four statuses:
+
+- Not Started
+- In Progress
+- Awaiting Review
+- Done
+
+Board fields will support filtering and grouping by:
+
+- Pair
+- Responsibility
+- Priority
+- Internal target date
+- Milestone
+
+The board will not change the repository's public visibility or permissions.
+
 ## 11. Definition of Done
 
 A task is complete when:
