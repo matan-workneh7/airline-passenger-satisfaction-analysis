@@ -112,7 +112,9 @@ airline-passenger-satisfaction-analysis/
 ├── TEAM_RESPONSIBILITIES.md
 ├── PROJECT_PLAN.md
 ├── CONTRIBUTING.md
-├── requirements.txt
+├── pyproject.toml
+├── uv.lock
+├── .python-version
 ├── .gitignore
 ├── .github/
 │   └── pull_request_template.md
@@ -141,24 +143,48 @@ git clone https://github.com/matan-workneh7/airline-passenger-satisfaction-analy
 cd airline-passenger-satisfaction-analysis
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Install uv
+
+`uv` manages the Python version, virtual environment, and project dependencies. Install it once per computer.
+
+**Linux or macOS:**
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-On Windows, activate with:
+**Windows PowerShell:**
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Other installation options are listed in the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+After installing, close and reopen your terminal, then check:
 
 ```bash
-.venv\Scripts\activate
+uv --version
 ```
 
-### 3. Install the requirements
+### 3. Create the environment and install dependencies
+
+From the repository folder, run:
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
+
+This command:
+
+- Reads `pyproject.toml` and `uv.lock`.
+- Downloads Python 3.11 if it is not already available.
+- Creates the local `.venv/` environment.
+- Installs the exact dependency versions recorded in `uv.lock`.
+
+You do **not** need to run `python3 -m venv` or `pip install` manually. The `.venv/` folder is local and ignored by Git.
+
+If a teammate updates `pyproject.toml` or `uv.lock`, run `uv sync` again after pulling the latest changes.
 
 ### 4. Add the dataset locally
 
@@ -173,14 +199,42 @@ Do not commit the file. It is already excluded by `.gitignore`.
 ### 5. Start Jupyter
 
 ```bash
-jupyter lab
+uv run jupyter lab
 ```
+
+`uv run` uses the project environment automatically, so you do not need to activate `.venv/` first.
 
 Open the notebook for your pair:
 
 - Pair 1: `notebooks/01_data_preparation.ipynb`
 - Pair 2: `notebooks/02_exploratory_data_analysis.ipynb`
 - Pair 3: `notebooks/03_classification.ipynb`
+
+If Jupyter does not show the project environment, register it as a kernel:
+
+```bash
+uv run python -m ipykernel install --user --name airline-passenger-satisfaction --display-name "Python (Airline Passenger Satisfaction)"
+```
+
+Then choose **Python (Airline Passenger Satisfaction)** as the kernel in the notebook. You normally run this registration command only once.
+
+### 6. Common uv commands
+
+Run Python through the project environment:
+
+```bash
+uv run python --version
+uv run python path/to/script.py
+```
+
+Add or remove a dependency:
+
+```bash
+uv add package-name
+uv remove package-name
+```
+
+After adding or removing a dependency, `uv` updates `pyproject.toml` and `uv.lock`. Run `uv sync` to make sure your local environment matches the lock file, then commit both files together.
 
 ## Project Documentation
 
@@ -224,6 +278,7 @@ All members are expected to:
 ## Tools and Technologies
 
 - Python
+- uv for Python environment and dependency management
 - Jupyter Notebook
 - Pandas and NumPy
 - Matplotlib and Seaborn

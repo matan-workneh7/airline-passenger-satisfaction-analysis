@@ -1,0 +1,15 @@
+[project]
+name = "airline-passenger-satisfaction-analysis"
+version = "0.1.0"
+description = "Data mining project analyzing the factors associated with airline passenger satisfaction using EDA and supervised classification."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8,<3.13",
+    "seaborn>=0.13",
+    "jupyter>=1.1",
+    "ipykernel>=6.29",
+]

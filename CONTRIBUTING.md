@@ -8,7 +8,7 @@ You need:
 
 - A GitHub account that has accepted the repository invitation.
 - Git installed on your computer.
-- Python installed.
+- `uv` installed. It manages the project Python version and dependencies.
 - Access to the dataset from Kaggle or from a teammate.
 
 Read these files first:
@@ -28,32 +28,58 @@ cd airline-passenger-satisfaction-analysis
 
 Do not download the repository as a ZIP unless you cannot use Git. Using Git is required so your work can be reviewed through pull requests.
 
-## 3. Set Up Your Environment
+## 3. Set Up Your Environment with uv
 
-Create a virtual environment:
+Install `uv` once per computer.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-On Windows:
+**Linux or macOS:**
 
 ```bash
-.venv\Scripts\activate
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Install the requirements:
+**Windows PowerShell:**
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Close and reopen the terminal, then check:
 
 ```bash
-pip install -r requirements.txt
+uv --version
 ```
 
-Start Jupyter:
+From the repository folder, create the environment and install dependencies:
 
 ```bash
-jupyter lab
+uv sync
 ```
+
+This reads `pyproject.toml` and `uv.lock`, downloads Python 3.11 if needed, creates `.venv/`, and installs the exact dependency versions.
+
+Do **not** create a manual virtual environment with `python3 -m venv` and do **not** use `pip install` for project dependencies. `uv` is the standard for this project.
+
+Start Jupyter with:
+
+```bash
+uv run jupyter lab
+```
+
+If the project environment does not appear in Jupyter, register it once:
+
+```bash
+uv run python -m ipykernel install --user --name airline-passenger-satisfaction --display-name "Python (Airline Passenger Satisfaction)"
+```
+
+Add or remove dependencies with:
+
+```bash
+uv add package-name
+uv remove package-name
+```
+
+Commit both `pyproject.toml` and `uv.lock` when dependencies change.
 
 ## 4. Add the Dataset Locally
 
@@ -74,6 +100,17 @@ git status
 ```
 
 The dataset should not appear in the list of files to be committed.
+
+### Dataset conventions
+
+The project environment uses pandas 3, and this CSV is not identical to every other version of the Kaggle dataset. Keep these rules in mind when writing notebook code:
+
+- **pandas 3 uses Copy-on-Write.** Avoid chained assignments such as `df["column"][mask] = value`. Use `.loc` for assignment, or create a new column explicitly.
+- **Use the actual CSV column names.** Copy the exact headers from the local file or from `data/raw/data_dictionary.csv`. Do not reuse column names from other Kaggle versions of this dataset, because the names and spacing differ.
+- **`0` in the service-rating columns means "not applicable".** Columns such as `Ease of Online Booking` and `In-flight Wifi Service` use a 1–5 scale where `0` is a valid recorded value, not a missing value. Do not automatically treat `0` as missing.
+- **`Arrival Delay` contains actual missing values.** It is the only column with true nulls (393 rows in the current dataset) and needs deliberate handling.
+
+Pair 1 and Pair 2 decide how to treat the `0` values as part of data preparation and EDA. Other pairs should follow that documented decision instead of inventing a different rule.
 
 ## 5. Check the Current Branch
 
