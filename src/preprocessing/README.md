@@ -5,6 +5,12 @@
 - `cleaning.py` checks and cleans the labeled survey file. It leaves missing arrival delays for training-time filling. It also exposes the arrival-delay imputer that DP5 reuses.
 - `build_pipeline.py` builds the shared model-input pipeline. It takes **cleaned** passenger rows and returns a table of numbers with readable column names. It uses only the DP4 input columns, even if the table also contains `ID` or `Satisfaction`.
 
+## Shared baseline: keep Wi-Fi
+
+All three models use the Wi-Fi rating and its `In-flight Wifi Service_not_applicable` flag. A survey value of `0` means “not applicable,” not a poor rating. The pipeline marks it with the flag and fills its numeric slot using the middle applicable rating (the median) learned from training rows, or `3` if training has no applicable Wi-Fi ratings. A real rating does not get flagged.
+
+The observed link between the Wi-Fi flag and satisfaction does not tell us why it exists. If we compare with and without Wi-Fi later, remove both Wi-Fi columns for that comparison and use the same training folds. Keep the final test rows out of that decision. DP6 can proceed with the shared baseline as-is.
+
 ## How to use it
 
 Once you have the shared split, fit only on training rows and reuse that fitted object on test rows:
