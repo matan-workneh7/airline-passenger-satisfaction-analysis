@@ -1,39 +1,36 @@
-# Preprocessing Source Code
+# Shared preprocessing
 
-**Owner:** Pair 1 — Data Preparation
+**Owner:** Pair 1 · Data Preparation
 
-This folder contains reusable Python code for loading, cleaning, encoding, splitting, and preparing the airline passenger satisfaction data. The notebooks should call this code instead of repeating preprocessing steps.
+- `cleaning.py` checks and cleans the labeled survey file. It leaves missing arrival delays for training-time filling. It also exposes the arrival-delay imputer that DP5 reuses.
+- `build_pipeline.py` builds the shared model-input pipeline. It takes **cleaned** passenger rows and returns a table of numbers with readable column names. It uses only the DP4 input columns, even if the table also contains `ID` or `Satisfaction`.
 
-## Expected modules
+## Shared baseline: keep Wi-Fi
 
-The exact file names can be decided by Pair 1, but the folder should eventually contain clearly named modules such as:
+All three models use the Wi-Fi rating and its `In-flight Wifi Service_not_applicable` flag. A survey value of `0` means “not applicable,” not a poor rating. The pipeline marks it with the flag and fills its numeric slot using the middle applicable rating (the median) learned from training rows, or `3` if training has no applicable Wi-Fi ratings. A real rating does not get flagged.
 
-```text
-src/preprocessing/
-    cleaning.py            # fixed cleaning rules, validation, ArrivalDelayImputer
-├── build_pipeline.py      # creates the preprocessing pipeline
-├── split_data.py          # creates and saves the train/test split
-└── README.md
+The observed link between the Wi-Fi flag and satisfaction does not tell us why it exists. If we compare with and without Wi-Fi later, remove both Wi-Fi columns for that comparison and use the same training folds. Keep the final test rows out of that decision. DP6 can proceed with the shared baseline as-is.
+
+## How to use it
+
+Once you have the shared split, fit only on training rows and reuse that fitted object on test rows:
+
+```python
+from src.preprocessing.build_pipeline import build_preprocessing_pipeline
+
+preprocessing = build_preprocessing_pipeline()
+X_train = preprocessing.fit_transform(train_rows)
+X_test = preprocessing.transform(test_rows)
 ```
 
-## Rules
+The model learns from `X_train` and the training answers **separately**. Map `Satisfied` to 1 and `Neutral or Dissatisfied` to 0; keep the record IDs separately for split checks. You do not need either column to prepare new predictions.
 
-1. **Split before fitting.** Create the train/test split before fitting any imputer, encoder, or scaler.
-2. **Fit on training data only.** Every learned transformation must be fitted on the training set. Transform the test set with the fitted object.
-3. **Use scikit-learn pipelines.** Combine preprocessing steps in a `Pipeline` or `ColumnTransformer` so the same logic is applied to every model.
-4. **Save the fitted objects.** Persist the split and pipeline under `data/processed/`. These files are ignored by Git.
-5. **Use relative paths.** Do not hard-code a teammate's absolute file path.
-6. **Document inputs and outputs.** Each module should have a short docstring explaining what it does.
-7. **No data files in Git.** Never commit CSV, ZIP, pickle, or joblib files.
+For cross-validation, pass a **fresh, unfitted** pipeline as the preprocessing step before your estimator. Each fold must learn its own statistics from its training rows. Do not run cross-validation on the prepared `X_train` table above.
 
-## Suggested handoff
+The data preparation notebook includes a worked example with made-up rows. Run the automated checks from the repository root:
 
-When DP6 is complete, Pair 1 should document:
+```bash
+uv run python -m unittest discover -s tests -v
+```
 
-- The exact file names of the processed training and test data.
-- The exact split ratio and random state.
-- The target mapping.
-- The fitted pipeline file.
-- A short example showing how Pair 2 and Pair 3 load the prepared data.
-
-Pair 2 and Pair 3 must not create a different split or refit preprocessing on the full dataset.
+DP6 will create the official split and save the prepared tables and fitted pipeline under `data/processed/`. Do not commit data or fitted artifacts.
