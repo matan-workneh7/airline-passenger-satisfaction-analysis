@@ -43,9 +43,9 @@ The data preparation notebook verifies the column name and values before any mod
 
 Raw and processed data are intentionally excluded from this public repository.
 
-- Download the dataset from the Kaggle link above.
-- Place the CSV at `data/raw/airline_passenger_satisfaction.csv` on your own machine.
-- Keep the data dictionary locally as `data/raw/data_dictionary.csv` if you download it.
+- Download the dataset ZIP from the Kaggle link above and extract it. The ZIP contains two files, and **both are required** (the data preparation notebook reads both):
+  - `data/raw/airline_passenger_satisfaction.csv`
+  - `data/raw/data_dictionary.csv`
 - Do not commit raw data, processed data, archives, or extracted CSV files.
 
 The repository keeps the `data/raw/` and `data/processed/` folders with `.gitkeep` files so the structure is clear, but their contents are ignored by Git.
@@ -188,10 +188,11 @@ If a teammate updates `pyproject.toml` or `uv.lock`, run `uv sync` again after p
 
 ### 4. Add the dataset locally
 
-Download the dataset from Kaggle and place the CSV here:
+Download the dataset ZIP from Kaggle, extract it, and place **both** files here:
 
 ```text
 data/raw/airline_passenger_satisfaction.csv
+data/raw/data_dictionary.csv
 ```
 
 Do not commit the file. It is already excluded by `.gitignore`.

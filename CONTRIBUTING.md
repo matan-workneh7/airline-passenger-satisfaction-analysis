@@ -85,10 +85,11 @@ Commit both `pyproject.toml` and `uv.lock` when dependencies change.
 
 Download the dataset from [Kaggle](https://www.kaggle.com/datasets/mysarahmadbhat/airline-passenger-satisfaction).
 
-Place the CSV here:
+Place both files :
 
 ```text
 data/raw/airline_passenger_satisfaction.csv
+data/raw/data_dictionary.csv
 ```
 
 The `data/raw/` and `data/processed/` folders are ignored by Git. Never commit the dataset or generated data files.
