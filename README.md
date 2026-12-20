@@ -190,10 +190,10 @@ If a teammate updates `pyproject.toml` or `uv.lock`, run `uv sync` again after p
 
 Download the dataset ZIP from Kaggle, extract it, and place **both** files here:
 
-​```text
+```text
 data/raw/airline_passenger_satisfaction.csv
 data/raw/data_dictionary.csv
-​```
+```
 
 Do not commit the file. It is already excluded by `.gitignore`.
 
