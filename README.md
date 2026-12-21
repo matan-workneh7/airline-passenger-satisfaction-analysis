@@ -18,6 +18,10 @@ Using the Airline Passenger Satisfaction dataset, we aim to understand passenger
 4. Evaluate and compare classification model performance.
 5. Interpret findings and develop actionable recommendations for airlines.
 
+## Final Project Report
+
+[Read the final project report (PDF)](./Airline%20Passenger%20Satisfaction%20-%20Project%20Report.pdf). It summarizes the data preparation, exploratory findings, model comparison, and steps to reproduce the results.
+
 ## Dataset
 
 **Source:** [Airline Passenger Satisfaction — Kaggle](https://www.kaggle.com/datasets/mysarahmadbhat/airline-passenger-satisfaction)
