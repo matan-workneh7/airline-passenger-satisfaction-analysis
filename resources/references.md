@@ -32,6 +32,12 @@
 - GitHub Skills — https://skills.github.com/
 - About pull requests — https://docs.github.com/en/pull-requests
 
+## Project materials
+
+- [Final project report (PDF)](../Airline%20Passenger%20Satisfaction%20-%20Project%20Report.pdf)
+- [Project presentation (Google Slides)](https://docs.google.com/presentation/d/1l8fTA7XVhW7rba4h-rUmV_9olKvj5ORxqFsYHnzd9EQ/edit?usp=sharing)
+- [Team standup recordings — two sessions (Google Drive folder)](https://drive.google.com/drive/folders/1dWUcTSuK-2Go0EsJ98OwqrmSunWt2K6D?usp=sharing)
+
 ## Team documents
 
 - [README.md](../README.md)
