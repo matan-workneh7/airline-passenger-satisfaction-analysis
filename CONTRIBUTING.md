@@ -13,7 +13,7 @@ You need:
 
 Read these files first:
 
-- [README.md](README.md)
+- [README.md](README.md) — follow its Quick Start for environment setup, dataset placement, kernel registration, and notebook execution order.
 - [PROJECT_PLAN.md](PROJECT_PLAN.md)
 - [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md)
 
@@ -30,47 +30,11 @@ Do not download the repository as a ZIP unless you cannot use Git. Using Git is 
 
 ## 3. Set Up Your Environment with uv
 
-Install `uv` once per computer.
-
-**Linux or macOS:**
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-**Windows PowerShell:**
-
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-Close and reopen the terminal, then check:
-
-```bash
-uv --version
-```
-
-From the repository folder, create the environment and install dependencies:
-
-```bash
-uv sync
-```
-
-This reads `pyproject.toml` and `uv.lock`, downloads Python 3.11 if needed, creates `.venv/`, and installs the exact dependency versions.
+Follow the [README Quick Start](README.md#quick-start) for initial setup: installing `uv`, running `uv sync`, placing the dataset, registering the required Jupyter kernel, and starting JupyterLab.
 
 Do **not** create a manual virtual environment with `python3 -m venv` and do **not** use `pip install` for project dependencies. `uv` is the standard for this project.
 
-Start Jupyter with:
-
-```bash
-uv run jupyter lab
-```
-
-If the project environment does not appear in Jupyter, register it once:
-
-```bash
-uv run python -m ipykernel install --user --name airline-passenger-satisfaction --display-name "Python (Airline Passenger Satisfaction)"
-```
+Notebook 03 requires the custom kernel `airline-passenger-satisfaction`, registered as shown in the [README Quick Start](README.md#5-register-the-required-jupyter-kernel). Registration is required before executing notebook 03, not only an optional troubleshooting step.
 
 Add or remove dependencies with:
 
@@ -83,24 +47,14 @@ Commit both `pyproject.toml` and `uv.lock` when dependencies change.
 
 ## 4. Add the Dataset Locally
 
-Download the dataset from [Kaggle](https://www.kaggle.com/datasets/mysarahmadbhat/airline-passenger-satisfaction).
-
-Place both files :
+Follow the dataset instructions in the [README Dataset section](README.md#dataset) and Quick Start. The two required files are:
 
 ```text
 data/raw/airline_passenger_satisfaction.csv
 data/raw/data_dictionary.csv
 ```
 
-The `data/raw/` and `data/processed/` folders are ignored by Git. Never commit the dataset or generated data files.
-
-Check that Git is ignoring the data:
-
-```bash
-git status
-```
-
-The dataset should not appear in the list of files to be committed.
+The `data/raw/` and `data/processed/` folders are ignored by Git. Never commit the dataset, generated data outputs, or model artifacts. Check with `git status` that data files are not staged.
 
 ### Dataset conventions
 
@@ -111,7 +65,7 @@ The project environment uses pandas 3, and this CSV is not identical to every ot
 - **`0` in the service-rating columns means "not applicable".** Columns such as `Ease of Online Booking` and `In-flight Wifi Service` use a 1–5 scale where `0` is a valid recorded value, not a missing value. Do not automatically treat `0` as missing.
 - **`Arrival Delay` contains actual missing values.** It is the only column with true nulls (393 rows in the current dataset) and needs deliberate handling.
 
-Pair 1 and Pair 2 decide how to treat the `0` values as part of data preparation and EDA. Other pairs should follow that documented decision instead of inventing a different rule.
+The documented decision in the project notebooks defines how `0` values are treated. Other pairs should follow that documented decision instead of inventing a different rule.
 
 ## 5. Check the Current Branch
 
@@ -268,9 +222,23 @@ If you are unsure how to resolve a conflict, ask your pair lead before deleting 
 - Use relative paths such as `../data/raw/airline_passenger_satisfaction.csv`, not absolute paths from your computer.
 - Run the notebook from top to bottom before opening a pull request.
 - Clear large or unnecessary outputs if the notebook becomes too large.
-- Do not commit datasets.
+- Do not commit datasets or generated data outputs.
 - Do not leave broken or half-finished cells in a pull request.
 - If a result is important, write a short interpretation below the output.
+
+### Notebook dependency order
+
+The full notebook execution order is:
+
+1. `notebooks/01_data_preparation.ipynb`
+2. `notebooks/02_exploratory_data_analysis.ipynb`
+3. `notebooks/03_classification.ipynb`
+
+Notebook 01 creates the prepared DP6 artifacts under `data/processed/dp6/`. Notebooks 02 and 03 both depend on notebook 01; run notebook 01 first and run each notebook from top to bottom before submitting notebook changes.
+
+### Required kernel for notebook 03
+
+Notebook 03 requires the custom Jupyter kernel named `airline-passenger-satisfaction`, displayed as **Python (Airline Passenger Satisfaction)**. Register it as described in the [README Quick Start](README.md#5-register-the-required-jupyter-kernel) and select it for notebook 03. Notebooks 01 and 02 use the default project `python3` kernel.
 
 ### Data leakage rule
 
@@ -285,13 +253,25 @@ This includes:
 
 Never fit these operations on the full dataset or the test set.
 
-## 15. Pair Lead Review Checklist
+## 15. Automated Tests
+
+From the repository root, run the preprocessing unit tests with:
+
+```bash
+uv run python -m unittest discover -s tests -v
+```
+
+Run this command from the repository root. It runs the preprocessing unit tests in `tests/`; it does not execute the notebooks. The tests should pass before you request review of changes that affect preprocessing or shared project code.
+
+## 16. Pair Lead Review Checklist
 
 Before approving a pull request, the pair lead should check:
 
 - [ ] The pull request is linked to the correct issue.
 - [ ] The changes match the issue's deliverable.
 - [ ] The notebook runs from top to bottom.
+- [ ] Notebook changes follow the full notebook dependency order where relevant.
+- [ ] Automated tests pass when relevant.
 - [ ] No dataset, secrets, or unrelated files are included.
 - [ ] Markdown explanations are clear.
 - [ ] The train/test split is created before preprocessing is fitted.
@@ -302,7 +282,7 @@ Before approving a pull request, the pair lead should check:
 
 If something is missing, request changes with a clear comment.
 
-## 16. Shared Classification Review
+## 17. Shared Classification Review
 
 All six members participate in classification review.
 
@@ -312,7 +292,7 @@ All six members participate in classification review.
 - Pair 3 coordinates the comparison, but every pair reviews at least one other model.
 - Every member should be able to explain the evaluation metrics, the confusion matrix, and the main influential features.
 
-## 17. Do Not Commit
+## 18. Do Not Commit
 
 Do not commit:
 
@@ -324,7 +304,7 @@ Do not commit:
 - Large generated model files unless the team explicitly agrees.
 - Unrelated changes from other projects.
 
-## 18. Common Problems
+## 19. Common Problems
 
 ### I committed the dataset by mistake
 
@@ -358,6 +338,6 @@ git checkout feature/data-preparation
 
 Open the GitHub Issues tab, filter by your pair's label, and ask your pair lead to confirm priorities.
 
-## 19. Team Principle
+## 20. Team Principle
 
 Everyone contributes. Every pair delivers. Every lead is accountable. The entire team understands the work.

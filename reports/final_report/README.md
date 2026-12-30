@@ -1,31 +1,14 @@
 # Final Report
 
-This folder holds the final written report for the project.
+The final project report is stored at the repository root, not in this folder:
 
-## Expected contents
+- [Airline Passenger Satisfaction - Project Report.pdf](../../Airline%20Passenger%20Satisfaction%20-%20Project%20Report.pdf)
+- Relative path from this folder: `../../Airline Passenger Satisfaction - Project Report.pdf`
 
-- Title page and team members.
-- Research question and objectives.
-- Dataset description and data preparation summary.
-- EDA findings and visualizations.
-- Classification experiment design.
-- Model results and comparison.
-- Feature importance and interpretation.
-- Recommendations and limitations.
-- References.
+The report summarizes the project's data preparation, exploratory analysis, classification models, findings, and reproduction steps.
 
-## File naming
+## Relationship to notebooks and code
 
-Use a clear name such as:
+The notebooks in `../../notebooks/`, reusable preprocessing code in `../../src/preprocessing/`, tests in `../../tests/`, and dependency files at the repository root are maintained separately from the PDF report.
 
-```text
-reports/final_report/airline_passenger_satisfaction_report.pdf
-```
-
-Supporting source files such as Markdown or LaTeX may also be stored here.
-
-## Status
-
-The final report has not been written yet. DOC1 covers its integration after the internal review.
-
-No final submission date is set in this repository. The December 14–19 dates are internal team milestones only.
+This folder contains documentation about the report location and supporting materials only. The PDF report is a separate deliverable at the repository root.

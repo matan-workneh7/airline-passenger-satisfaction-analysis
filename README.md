@@ -43,7 +43,7 @@ The actual CSV uses the column name `Satisfaction` (capital S) with these values
 - `Satisfied`
 - `Neutral or Dissatisfied`
 
-The data preparation notebook verifies the column name and values before any modeling. The proposed encoding is `Satisfied = 1` and `Neutral or Dissatisfied = 0`.
+The data preparation notebook verifies the column name and values before any modeling. Classification uses the encoding `Satisfied = 1` and `Neutral or Dissatisfied = 0`.
 
 ### Dataset files are not stored in Git
 
@@ -76,18 +76,22 @@ Classification is a shared responsibility across all six members. Every pair imp
 
 Pair 3 coordinates the overall comparison, but all six members participate in understanding, reviewing, evaluating, and interpreting the models. All three models must use the same prepared dataset, the same preprocessing pipeline, and the same train/test split.
 
-## Planned Analysis
+## Analysis
 
 ### 1. Data Preparation
+
+Implemented in `notebooks/01_data_preparation.ipynb`:
 
 - Dataset inspection and target verification.
 - Missing-value and duplicate checks.
 - Data cleaning and preprocessing.
 - Feature selection and encoding.
 - Train/test splitting **before** fitting any preprocessing step.
-- Reproducible preprocessing pipeline.
+- Reproducible preprocessing pipeline saved for later notebooks.
 
 ### 2. Exploratory Data Analysis
+
+Implemented in `notebooks/02_exploratory_data_analysis.ipynb`:
 
 - Passenger demographic analysis.
 - Satisfaction distribution.
@@ -98,17 +102,17 @@ Pair 3 coordinates the overall comparison, but all six members participate in un
 
 ### 3. Supervised Classification
 
-We plan to investigate three classification algorithms:
+Implemented in `notebooks/03_classification.ipynb`:
 
 - Logistic Regression
 - Random Forest
-- Gradient Boosting
+- HistGradientBoosting
 
-Models will be evaluated using appropriate classification metrics, including accuracy, precision, recall, F1-score, and confusion matrices.
+Models are evaluated using accuracy, precision, recall, F1-score, ROC-AUC, confusion matrices, and feature importance analysis.
 
 ### 4. Insights and Recommendations
 
-Interpret the results and identify practical opportunities for airlines to improve passenger satisfaction.
+The notebooks and the project report PDF present the findings and interpretation.
 
 ## Repository Structure
 
@@ -118,6 +122,7 @@ airline-passenger-satisfaction-analysis/
 ├── TEAM_RESPONSIBILITIES.md
 ├── PROJECT_PLAN.md
 ├── CONTRIBUTING.md
+├── Airline Passenger Satisfaction - Project Report.pdf
 ├── pyproject.toml
 ├── uv.lock
 ├── .python-version
@@ -133,9 +138,11 @@ airline-passenger-satisfaction-analysis/
 │   └── 03_classification.ipynb
 ├── src/
 │   └── preprocessing/        # reusable preprocessing code
+├── tests/
+│   └── test_preprocessing.py # preprocessing unit tests
 ├── reports/
 │   ├── figures/              # exported visualizations
-│   └── final_report/         # final written report
+│   └── final_report/         # final report location and notes
 └── resources/
     └── references.md
 ```
@@ -194,38 +201,97 @@ If a teammate updates `pyproject.toml` or `uv.lock`, run `uv sync` again after p
 
 ### 4. Add the dataset locally
 
-Download the dataset ZIP from Kaggle, extract it, and place **both** files here:
+Download the dataset ZIP from the [Kaggle dataset page](https://www.kaggle.com/datasets/mysarahmadbhat/airline-passenger-satisfaction), extract it, and place **both** required CSV files here:
 
 ```text
-data/raw/airline_passenger_satisfaction.csv
-data/raw/data_dictionary.csv
+data/raw/
+├── airline_passenger_satisfaction.csv
+└── data_dictionary.csv
 ```
 
-Do not commit the file. It is already excluded by `.gitignore`.
+Both files are required: notebook 01 reads `airline_passenger_satisfaction.csv` for the data and `data_dictionary.csv` for the data dictionary. The dataset is not committed to Git and must be downloaded separately. The `data/raw/` and `data/processed/` contents are ignored by `.gitignore`, so do not commit them.
 
-### 5. Start Jupyter
+### 5. Register the required Jupyter kernel
 
-```bash
-uv run jupyter lab
-```
-
-`uv run` uses the project environment automatically, so you do not need to activate `.venv/` first.
-
-Open the notebook for your pair:
-
-- Pair 1: `notebooks/01_data_preparation.ipynb`
-- Pair 2: `notebooks/02_exploratory_data_analysis.ipynb`
-- Pair 3: `notebooks/03_classification.ipynb`
-
-If Jupyter does not show the project environment, register it as a kernel:
+Notebook 03 (`notebooks/03_classification.ipynb`) requires the custom kernel named `airline-passenger-satisfaction`. Register it once before executing notebook 03:
 
 ```bash
 uv run python -m ipykernel install --user --name airline-passenger-satisfaction --display-name "Python (Airline Passenger Satisfaction)"
 ```
 
-Then choose **Python (Airline Passenger Satisfaction)** as the kernel in the notebook. You normally run this registration command only once.
+This registration is required, not an optional troubleshooting step. Notebooks 01 and 02 use the default project `python3` kernel provided by `uv sync`; notebook 03 must use the registered **Python (Airline Passenger Satisfaction)** kernel.
 
-### 6. Common uv commands
+Verify that the kernel is available:
+
+```bash
+uv run jupyter kernelspec list
+```
+
+### 6. Start JupyterLab
+
+```bash
+uv run jupyter lab
+```
+
+Run this from the repository root. `uv run` uses the project environment automatically, so you do not need to activate `.venv/` first.
+
+### 7. Execute the notebooks in order
+
+Open, select the appropriate kernel, and run **each notebook from top to bottom** in this exact order:
+
+1. `notebooks/01_data_preparation.ipynb` — uses the default project `python3` kernel. Creates the prepared DP6 artifacts.
+2. `notebooks/02_exploratory_data_analysis.ipynb` — uses the default project `python3` kernel. Uses the prepared DP6 data for its final analysis.
+3. `notebooks/03_classification.ipynb` — select the **Python (Airline Passenger Satisfaction)** kernel. Uses the prepared training and testing artifacts for classification.
+
+Notebooks 02 and 03 both depend on notebook 01. To reproduce the complete project, run all three notebooks in this order; do not run only the notebook associated with your pair. If you are working on a notebook as a contributor, see [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and review requirements.
+
+**Expected outputs after notebook 01**
+
+```text
+data/processed/
+├── airline_cleaned_intermediate.csv
+└── dp6/
+    ├── preprocessing.joblib
+    ├── train_clean.csv
+    ├── test_clean.csv
+    ├── X_train.csv
+    └── X_test.csv
+```
+
+**Expected outputs after notebook 02**
+
+- Figures written under `reports/figures/`.
+
+**Expected outputs after notebook 03**
+
+- Classification evaluation results, metric comparisons, feature importance output, and visualizations displayed inline in the notebook.
+- Notebook 03 does not write model files or other artifacts to disk.
+
+Generated data and model artifacts are local outputs and must not be committed. The prepared files under `data/processed/` are ignored by Git. Notebook 02 updates the figure files under `reports/figures/`.
+
+### 8. Run the automated tests
+
+From the repository root, run:
+
+```bash
+uv run python -m unittest discover -s tests -v
+```
+
+This runs the preprocessing unit tests in `tests/` and passes when all tests report `OK`. It does not execute the notebooks.
+
+## Reproducibility Checklist
+
+Use this checklist to confirm that the project is set up and runs correctly:
+
+- [ ] Environment installed successfully with `uv sync` (the `.venv/` folder exists).
+- [ ] `data/raw/airline_passenger_satisfaction.csv` and `data/raw/data_dictionary.csv` are present and ignored by Git.
+- [ ] `airline-passenger-satisfaction` appears in `uv run jupyter kernelspec list`.
+- [ ] Notebook 01 completed from top to bottom and generated all expected files under `data/processed/`.
+- [ ] Notebook 02 completed from top to bottom and generated figures under `reports/figures/`.
+- [ ] Notebook 03 completed from top to bottom without errors using the **Python (Airline Passenger Satisfaction)** kernel.
+- [ ] `uv run python -m unittest discover -s tests -v` passed.
+
+## Common uv commands
 
 Run Python through the project environment:
 
@@ -248,6 +314,8 @@ After adding or removing a dependency, `uv` updates `pyproject.toml` and `uv.loc
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) — workflow, dependencies, schedule, and risks.
 - [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) — pair roles, leads, and shared classification duties.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Git, branch, commit, pull request, notebook, and review instructions.
+- [reports/final_report/README.md](reports/final_report/README.md) — final report location and relationship to notebooks and code.
+- [src/preprocessing/README.md](src/preprocessing/README.md) — shared preprocessing code and usage.
 - [resources/references.md](resources/references.md) — dataset source and learning references.
 
 ## Internal Schedule
@@ -294,6 +362,6 @@ All members are expected to:
 
 ## Project Status
 
-**Status:** Setup and onboarding.
+**Status:** Analysis, modeling, and project reporting materials are present in the repository.
 
-Repository documentation and the task board are being prepared. The actual analysis and model implementation will be completed by the assigned pairs.
+The three notebooks are implemented and can be executed in order using the Quick Start above, the preprocessing tests are available under `tests/`, and the project report PDF is available at the repository root.

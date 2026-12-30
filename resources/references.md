@@ -4,7 +4,7 @@
 
 - **Airline Passenger Satisfaction dataset** — Kaggle  
   https://www.kaggle.com/datasets/mysarahmadbhat/airline-passenger-satisfaction
-- The dataset archive used by the team may also include a `data_dictionary.csv`. Keep the data dictionary locally; do not commit the dataset files.
+- The dataset ZIP contains `airline_passenger_satisfaction.csv` and `data_dictionary.csv`; both are required and belong in `data/raw/`. Keep the dataset files locally; do not commit them.
 - The actual target column in the CSV is `Satisfaction`, with values `Satisfied` and `Neutral or Dissatisfied`.
 
 ## Python and data analysis

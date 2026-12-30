@@ -33,4 +33,4 @@ The data preparation notebook includes a worked example with made-up rows. Run t
 uv run python -m unittest discover -s tests -v
 ```
 
-DP6 will create the official split and save the prepared tables and fitted pipeline under `data/processed/`. Do not commit data or fitted artifacts.
+The data preparation notebook (DP6) creates the official split and saves the prepared tables and fitted pipeline under `data/processed/`. Do not commit data or fitted artifacts.
