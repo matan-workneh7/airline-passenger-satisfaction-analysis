@@ -314,6 +314,7 @@ After adding or removing a dependency, `uv` updates `pyproject.toml` and `uv.loc
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) — workflow, dependencies, schedule, and risks.
 - [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) — pair roles, leads, and shared classification duties.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Git, branch, commit, pull request, notebook, and review instructions.
+- [Expanded final report (PDF)](reports/final_report/Airline_Passenger_Satisfaction_Expanded_Final_Report.pdf) — detailed analysis, results, business implications, and recommendations.
 - [reports/final_report/README.md](reports/final_report/README.md) — final report location and relationship to notebooks and code.
 - [src/preprocessing/README.md](src/preprocessing/README.md) — shared preprocessing code and usage.
 - [resources/references.md](resources/references.md) — dataset source and learning references.
