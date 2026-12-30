@@ -20,7 +20,7 @@ Using the Airline Passenger Satisfaction dataset, we aim to understand passenger
 
 ## Project Materials
 
-- [Final project report (PDF)](./Airline%20Passenger%20Satisfaction%20-%20Project%20Report.pdf) — summarizes the data preparation, exploratory findings, model comparison, and steps to reproduce the results.
+- [Expanded final report (PDF)](reports/final_report/Airline_Passenger_Satisfaction_Expanded_Final_Report.pdf) — detailed data preparation, exploratory findings, model comparison, business implications, and recommendations.
 - [Project presentation (Google Slides)](https://docs.google.com/presentation/d/1l8fTA7XVhW7rba4h-rUmV_9olKvj5ORxqFsYHnzd9EQ/edit?usp=sharing)
 - [Team standup recordings — two sessions (Google Drive folder)](https://drive.google.com/drive/folders/1dWUcTSuK-2Go0EsJ98OwqrmSunWt2K6D?usp=sharing)
 
@@ -112,7 +112,7 @@ Models are evaluated using accuracy, precision, recall, F1-score, ROC-AUC, confu
 
 ### 4. Insights and Recommendations
 
-The notebooks and the project report PDF present the findings and interpretation.
+The notebooks and the expanded final report present the findings, business implications, and recommendations.
 
 ## Repository Structure
 
@@ -122,7 +122,7 @@ airline-passenger-satisfaction-analysis/
 ├── TEAM_RESPONSIBILITIES.md
 ├── PROJECT_PLAN.md
 ├── CONTRIBUTING.md
-├── Airline Passenger Satisfaction - Project Report.pdf
+├── Airline Passenger Satisfaction - Project Report.pdf  # original report, retained separately
 ├── pyproject.toml
 ├── uv.lock
 ├── .python-version
@@ -142,7 +142,9 @@ airline-passenger-satisfaction-analysis/
 │   └── test_preprocessing.py # preprocessing unit tests
 ├── reports/
 │   ├── figures/              # exported visualizations
-│   └── final_report/         # final report location and notes
+│   └── final_report/
+│       ├── Airline_Passenger_Satisfaction_Expanded_Final_Report.pdf
+│       └── README.md
 └── resources/
     └── references.md
 ```
@@ -365,4 +367,4 @@ All members are expected to:
 
 **Status:** Analysis, modeling, and project reporting materials are present in the repository.
 
-The three notebooks are implemented and can be executed in order using the Quick Start above, the preprocessing tests are available under `tests/`, and the project report PDF is available at the repository root.
+The three notebooks are implemented and can be executed in order using the Quick Start above, the preprocessing tests are available under `tests/`, and the expanded final report is available under `reports/final_report/`.
